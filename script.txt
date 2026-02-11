@@ -15,6 +15,14 @@ helm upgrade --install middleware ./k8s \
   -f ./k8s/values.yaml \
   -f ./k8s/values-uat.yaml
 
+--  stg
+docker build --platform linux/amd64 -t asia.gcr.io/bdsmobile/middleware:stg .
+docker push asia.gcr.io/bdsmobile/middleware:stg
+helm upgrade --install middleware ./k8s \
+  -n stg \
+  -f ./k8s/values.yaml \
+  -f ./k8s/values-stg.yaml
+
 --  prod
 docker build --platform linux/amd64 -t asia.gcr.io/bdsmobile/middleware:prod .
 docker push asia.gcr.io/bdsmobile/middleware:prod
