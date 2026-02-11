@@ -1,0 +1,17 @@
+image:
+  tag: stg
+
+ingress:
+  hosts:
+    - host: stg-mobile.bangkokdrugstore.co.th
+      paths: [/middleware]
+
+env:
+  - name: PORT
+    value: "8080"
+  - name: FLUTTER_TARGET
+    value: "http://web-website-stg.stg.svc.cluster.local"
+  - name: API_BASE_URL
+    value: "https://stg-mobile.bangkokdrugstore.co.th/api"
+  - name: TRUEMONEY_FE_BASE_URL
+    value: "https://stg-mobile.bangkokdrugstore.co.th/truemoney"

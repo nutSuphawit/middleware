@@ -1,0 +1,17 @@
+image:
+  tag: prod
+
+ingress:
+  hosts:
+    - host: mobile.bangkokdrugstore.co.th
+      paths: [/middleware]
+
+env:
+  - name: PORT
+    value: "8080"
+  - name: FLUTTER_TARGET
+    value: "http://web-website-prod.prod.svc.cluster.local"
+  - name: API_BASE_URL
+    value: "https://mobile.bangkokdrugstore.co.th/api"
+  - name: TRUEMONEY_FE_BASE_URL
+    value: "https://mobile.bangkokdrugstore.co.th/truemoney"

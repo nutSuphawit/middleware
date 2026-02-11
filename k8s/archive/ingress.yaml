@@ -1,0 +1,33 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: web-middleware
+  namespace: dev
+  annotations:
+    kubernetes.io/ingress.class: nginx
+spec:
+  rules:
+    - host: dev-mobile.bangkokdrugstore.co.th
+      http:
+        paths:
+          - path: /product
+            pathType: Prefix
+            backend:
+              service:
+                name: web-middleware
+                port:
+                  number: 80
+          - path: /promotion
+            pathType: Prefix
+            backend:
+              service:
+                name: web-middleware
+                port:
+                  number: 80
+          - path: /middleware
+            pathType: Prefix
+            backend:
+              service:
+                name: web-middleware
+                port:
+                  number: 80

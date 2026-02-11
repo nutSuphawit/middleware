@@ -1,0 +1,27 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web-middleware
+  namespace: dev
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: web-middleware
+  template:
+    metadata:
+      labels:
+        app: web-middleware
+    spec:
+      containers:
+        - name: web-middleware
+          image: asia-docker.pkg.dev/bdsmobile/asia.gcr.io/web-middleware:2.0.0
+          ports:
+            - containerPort: 8080
+          env:
+            - name: PORT
+              value: "8080"
+            # - name: FLUTTER_TARGET
+            #   value: "http://flutter-web-svc.prod.svc.cluster.local"
+            # - name: API_BASE_URL
+            #   value: "https://api.bangkokdrugstore.co.th"

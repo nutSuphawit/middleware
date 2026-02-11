@@ -1,0 +1,21 @@
+image:
+  tag: dev
+
+ingress:
+  hosts:
+    - host: dev-mobile.bangkokdrugstore.co.th
+      paths: [/middleware, /promotion, /product]
+
+nodeSelector:
+  kubernetes.io/arch: arm64
+  cloud.google.com/gke-nodepool: bds-dev
+
+env:
+  - name: PORT
+    value: "8080"
+  - name: FLUTTER_TARGET
+    value: "http://web-website-dev.dev.svc.cluster.local"
+  - name: API_BASE_URL
+    value: "https://dev-mobile.bangkokdrugstore.co.th/api"
+  - name: TRUEMONEY_FE_BASE_URL
+    value: "https://dev-mobile.bangkokdrugstore.co.th/truemoney"

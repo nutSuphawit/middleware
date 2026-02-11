@@ -1,0 +1,20 @@
+image:
+  tag: uat
+
+ingress:
+  hosts:
+    - host: uat-mobile.bangkokdrugstore.co.th
+      paths: [/middleware, /promotion, /product]
+
+nodeSelector:
+  cloud.google.com/gke-nodepool: bds-uat
+
+env:
+  - name: PORT
+    value: "8080"
+  - name: FLUTTER_TARGET
+    value: "http://web-website-uat.uat.svc.cluster.local"
+  - name: API_BASE_URL
+    value: "https://uat-mobile.bangkokdrugstore.co.th/api"
+  - name: TRUEMONEY_FE_BASE_URL
+    value: "https://uat-mobile.bangkokdrugstore.co.th/truemoney"

@@ -1,0 +1,16 @@
+--  dev
+docker build --platform linux/arm64 -t asia.gcr.io/bdsmobile/middleware:dev .
+docker push asia.gcr.io/bdsmobile/middleware:dev
+helm upgrade --install middleware ./k8s \
+  -n dev \
+  -f ./k8s/values.yaml \
+  -f ./k8s/values-dev.yaml
+
+
+--  uat
+docker build --platform linux/amd64 -t asia.gcr.io/bdsmobile/middleware:uat .
+docker push asia.gcr.io/bdsmobile/middleware:uat
+helm upgrade --install middleware ./k8s \
+  -n uat \
+  -f ./k8s/values.yaml \
+  -f ./k8s/values-uat.yaml
