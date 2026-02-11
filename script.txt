@@ -14,3 +14,11 @@ helm upgrade --install middleware ./k8s \
   -n uat \
   -f ./k8s/values.yaml \
   -f ./k8s/values-uat.yaml
+
+--  prod
+docker build --platform linux/amd64 -t asia.gcr.io/bdsmobile/middleware:prod .
+docker push asia.gcr.io/bdsmobile/middleware:prod
+helm upgrade --install middleware ./k8s \
+  -n prod \
+  -f ./k8s/values.yaml \
+  -f ./k8s/values-prod.yaml
